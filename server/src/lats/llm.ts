@@ -23,15 +23,17 @@ export async function generateActions(
     env.actionExamples,
   );
 
-  const res = await openai.chat.completions.create({
-    model: MODEL,
-    messages: [{ role: "user", content: prompt }],
-    temperature: 0.7,
-    n,
-  });
+  const calls = Array.from({ length: n }, () =>
+    openai.chat.completions.create({
+      model: MODEL,
+      messages: [{ role: "user", content: prompt }],
+      temperature: 1.0,
+    }),
+  );
+  const results = await Promise.all(calls);
 
-  return res.choices
-    .map((c) => (c.message.content ?? "").trim())
+  return results
+    .map((r) => (r.choices[0]?.message.content ?? "").trim())
     .filter((s) => s.length > 0);
 }
 
