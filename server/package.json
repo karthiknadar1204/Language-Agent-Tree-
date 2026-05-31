@@ -8,6 +8,7 @@
     "bullmq": "^5.77.1",
     "hono": "^4.12.22",
     "ioredis": "^5.10.1",
+    "logsneat": "^0.1.0",
     "openai": "^6.39.0"
   },
   "devDependencies": {
